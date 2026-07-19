@@ -1,0 +1,11 @@
+functional = "pbe"
+relativistic = "fr"
+program = "ld1.x"
+version = "1.0.0"
+extra = ["default"]
+extracted_on = "2026-07-27T15:03:01.879"
+extension = "upf"
+source = "https://dalcorso.github.io/pslibrary/"
+license = "GPL-2.0-or-later"
+type = "us"
+collection = "pslibrary"

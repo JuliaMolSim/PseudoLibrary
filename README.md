@@ -191,6 +191,42 @@ Contains the following element-specific metadata:
    Equal to `5.99` for each element (the PseudoDojo/PSP8 value, with respect
    to which SPMS was developed).
 
+### [pslibrary ultrasoft and PAW potentials](https://dalcorso.github.io/pslibrary/) (prefixed pslibrary)
+
+Ultrasoft (`rrkjus`) and PAW (`kjpaw`) pseudopotentials generated with the `ld1.x`
+atomic code, in scalar-relativistic and fully-relativistic (spin-orbit) flavours.
+The files are taken unmodified from the official Quantum ESPRESSO distribution site
+(https://pseudopotentials.quantum-espresso.org) and are licensed GPL-2.0-or-later
+like the rest of the Quantum ESPRESSO ecosystem.
+
+```
+A. Dal Corso,
+Pseudopotentials periodic table: From H to Pu,
+Computational Materials Science,
+Volume 95,
+2014,
+https://doi.org/10.1016/j.commatsci.2014.07.043
+```
+
+Currently only a subset of elements is included (Fe, Si in the scalar-relativistic
+families; Bi, Fe, Pt, Si in the fully-relativistic ones); further elements can be
+added incrementally as described below. The `default` extra tag means the variant
+recommended on the pslibrary page for each element (pslibrary offers no accuracy
+tiers) — e.g. the `spn` semicore variant for Fe and the `n` variant for Si.
+
+**Script.** The pslibrary pseudopotentials have been added by running the script
+```sh
+julia --project=scripts scripts/add_pslibrary.jl pseudos
+```
+The script holds the per-element variant selection and pinned md5 checksums,
+downloads exactly those files from the official Quantum ESPRESSO distribution
+site, and derives the recommended cutoffs from the `wfc_cutoff`/`rho_cutoff`
+fields of the UPF headers. To add an element, extend the tables at the top of
+the script and re-run.
+
+**Collection-specific metadata.** Contains the following element-specific metadata:
+* `pslibrary_filename`: Original filename in the pslibrary/Quantum ESPRESSO distribution.
+* `pslibrary_md5`: The md5 hash of the pseudopotential file.
 
 ## Structure of the Artifact.toml
 Next to the usual entries to make the `Artifact.toml` useful to download
