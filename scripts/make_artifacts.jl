@@ -48,6 +48,11 @@ function main(pseudopath, output)
                     push!(files, e * ".toml")
                 end
             end
+            for filename in ("LICENSE.md", "NOTICE.md")
+                if isfile(filename)
+                    push!(files, filename)
+                end
+            end
             files = sort(files)
 
             withenv("GZIP" => -9) do # Increase compression level

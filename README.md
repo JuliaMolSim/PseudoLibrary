@@ -191,6 +191,45 @@ Contains the following element-specific metadata:
    Equal to `5.99` for each element (the PseudoDojo/PSP8 value, with respect
    to which SPMS was developed).
 
+### [Princeton BLPS potentials](https://github.com/PrincetonUniversity/BLPSLibrary) (prefixed blps)
+
+Non-relativistic, norm-conserving bulk-derived local pseudopotentials (BLPSs)
+developed in Emily A. Carter's group at Princeton University. These potentials
+are fully local, i.e. contain no nonlocal projectors. All families share the following
+nine elements: Li, Mg, Al, Si, P, Ga, As, In, and Sb. For the PBE functional two lithium
+potentials are available upstream. We offer the variants `blps.nc.nr.pbe.v1_0.li1.psp8`
+for the upstream `GGA/real/li.gga.psp.1` and `blps.nc.nr.pbe.v1_0.li2.psp8` for respectively
+the `.2` file.
+
+```
+B. Zhou, Y. A. Wang, and E. A. Carter,
+Transferable local pseudopotentials derived via inversion of the Kohn-Sham equations in a bulk environment,
+Physical Review B 69, 125109 (2004),
+https://doi.org/10.1103/PhysRevB.69.125109.
+
+C. Huang and E. A. Carter,
+Transferable local pseudopotentials for magnesium, aluminum and silicon,
+Physical Chemistry Chemical Physics 10, 7109-7120 (2008),
+https://doi.org/10.1039/B810407G.
+
+M. Chen, L. Hung, C. Huang, J. Xia, and E. A. Carter,
+The melting point of lithium: an orbital-free first-principles molecular dynamics study,
+Molecular Physics 111, 3448-3456 (2013),
+https://doi.org/10.1080/00268976.2013.828379.
+```
+
+**Script.** The BLPS pseudopotentials have been added by running:
+```sh
+julia --project=scripts scripts/add_blps.jl pseudos
+```
+
+**Collection-specific metadata.** Contains the following element-specific metadata:
+* `blps_filename`: Original path in the pinned upstream repository.
+* `blps_sha256`: SHA-256 checksum of the unmodified upstream file.
+
+**License.** The BLPS files are provided under
+[CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/), see also the
+`LICENSE.md` files in the redistributed pseudopotential tarballs.
 
 ## Structure of the Artifact.toml
 Next to the usual entries to make the `Artifact.toml` useful to download
@@ -207,6 +246,8 @@ family in form of a dictionary with the following keys:
 - Optionally, of each element an `element.toml` file as described below,
   which typically contains additional per-element information such as
   `Ecut`, `supersampling`, `n_valence` etc.
+- Optionally, `LICENSE.md` and `NOTICE.md` files containing collection-specific
+  licensing and redistribution notices.
 
 ## Maintenance tasks
 ### Adding a new pseudo family
