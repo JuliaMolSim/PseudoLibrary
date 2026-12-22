@@ -1,0 +1,10 @@
+extra = ["canonical"]
+extracted_on = "2026-12-22T17:01:00.577"
+version = "1.0"
+type = "nc"
+program = "blps"
+extension = "psp8"
+relativistic = "nr"
+collection = "blps"
+license = "CC BY-ND 4.0"
+functional = "lda"
