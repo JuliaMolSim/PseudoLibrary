@@ -4,7 +4,7 @@ using SHA
 using Tar
 include("common.jl")
 
-LIBRARY_VERSION = "0.2.2"
+LIBRARY_VERSION = "0.2.3"
 REPO = "JuliaMolSim/PseudoLibrary"
 
 function determine_version()
