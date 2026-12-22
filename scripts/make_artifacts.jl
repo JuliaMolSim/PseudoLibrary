@@ -4,7 +4,7 @@ using SHA
 using Tar
 include("common.jl")
 
-LIBRARY_VERSION = "0.2.2"
+LIBRARY_VERSION = "0.2.3"
 REPO = "JuliaMolSim/PseudoLibrary"
 
 function determine_version()
@@ -46,6 +46,11 @@ function main(pseudopath, output)
             for e in meta["elements"]
                 if isfile(e * ".toml")
                     push!(files, e * ".toml")
+                end
+            end
+            for filename in ("LICENSE.md", "NOTICE.md")
+                if isfile(filename)
+                    push!(files, filename)
                 end
             end
             files = sort(files)
